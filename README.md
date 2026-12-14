@@ -22,3 +22,8 @@ Um projeto front-end interativo feito apenas para fins de entretenimento e pegad
 1. Baixe ou clone este repositório.
 2. Certifique-se de que os arquivos `index.html` e `style.css` estejam na mesma pasta.
 3. Abra o arquivo `index.html` em qualquer navegador moderno (Chrome, Edge, Safari, Firefox).
+
+
+## 💻 Publicado
+
+Site Publicado: https://rodrigues-giovanna.github.io/WebSite-Troll/
