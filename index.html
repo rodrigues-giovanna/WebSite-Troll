@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚠️ ALERTA DE SEGURANÇA CRÍTICO ⚠️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="terminal"><span id="output"></span><span class="cursor"></span></div>
+
+  <div id="alerta">
+    <h1>🚨 DISPOSITIVO HACKEADO 🚨</h1>
+    <p id="mensagem-troll">Upload do histórico do navegador, áudios do WhatsApp e galeria oculta concluído com sucesso! <br><br>Estamos Tendo Acesso ao Seu Banco Agora...<br>
+    <button id="btn-fugitivo">CANCELAR ENVIO AGORA</button>
+  </div>
+
+  <script>
+    const output = document.getElementById('output');
+    const alerta = document.getElementById('alerta');
+    const btnFugitivo = document.getElementById('btn-fugitivo');
+
+    // Sintetizador de áudio nativo (funciona após o primeiro toque na tela)
+    let audioCtx = null;
+    function iniciarAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function tocarBip(frequencia = 800, duracao = 0.03, tipo = 'square') {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = tipo;
+      osc.frequency.setValueAtTime(frequencia, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duracao);
+    }
+
+    function tocarSirene() {
+      if (!audioCtx) return;
+      let alta = true;
+      setInterval(() => {
+        tocarBip(alta ? 950 : 650, 0.25, 'sawtooth');
+        alta = !alta;
+      }, 300);
+    }
+
+    // Coleta dados reais e inofensivos do aparelho da vítima
+    async function obterDadosReais() {
+      const largura = window.screen.width;
+      const altura = window.screen.height;
+      const plataforma = navigator.platform || "Dispositivo Desconhecido";
+      const idioma = navigator.language || "pt-BR";
+      let bateriaInfo = "Verificando...";
+
+      if (navigator.getBattery) {
+        try {
+          const bat = await navigator.getBattery();
+          bateriaInfo = `${Math.round(bat.level * 100)}% (${bat.charging ? 'Carregando' : 'Na bateria'})`;
+        } catch (e) {
+          bateriaInfo = "Protegida";
+        }
+      } else {
+        bateriaInfo = "Acesso restrito";
+      }
+
+      return [
+        "[SISTEMA] Iniciando conexão reversa via proxy oculto...",
+        "[OK] Firewall local contornado com sucesso.",
+        `[ALVO DETECTADO] Sistema: ${plataforma} | Tela: ${largura}x${altura}px`,
+        `[STATUS] Bateria do alvo: ${bateriaInfo} | Idioma: ${idioma}`,
+        "[AVISO] Extraindo banco de dados: whatsapp_msgstore.db...",
+        "SELECT * FROM conversas_arquivadas WHERE conteudo LIKE '%segredo%';",
+        ">> 128 mensagens comprometedoras encontradas.",
+        "[EXECUTANDO] Compactando fotos da câmera frontal...",
+        "zip -r -9 /tmp/dados_vitima.zip /storage/emulated/0/DCIM/",
+        "[ENVIANDO] Conectando ao servidor remoto 185.220.101.44...",
+        "[PROGRESSO] Upload: 25%... 58%... 89%... 100% CONCLUÍDO!",
+        "[ALERTA CRÍTICO] Controle total adquirido!"
+      ];
+    }
+
+    // Roda o terminal automaticamente
+    async function iniciarInvasao() {
+      const linhas = await obterDadosReais();
+      let linhaAtual = 0;
+      let charAtual = 0;
+
+      const intervalo = setInterval(() => {
+        if (linhaAtual < linhas.length) {
+          const textoLinha = linhas[linhaAtual];
+          if (charAtual < textoLinha.length) {
+            output.textContent += textoLinha[charAtual];
+            charAtual++;
+            tocarBip(700 + Math.random() * 400, 0.02);
+            window.scrollTo(0, document.body.scrollHeight);
+          } else {
+            output.textContent += "\n";
+            linhaAtual++;
+            charAtual = 0;
+          }
+        } else {
+          clearInterval(intervalo);
+          setTimeout(() => {
+            alerta.style.display = 'block';
+            tocarSirene();
+          }, 500);
+        }
+      }, 28); // Velocidade rápida de digitação
+    }
+
+    // Faz o botão fugir no PC e no Celular
+    function moverBotao() {
+      iniciarAudio();
+      const x = (Math.random() - 0.5) * 220;
+      const y = (Math.random() - 0.5) * 260;
+      btnFugitivo.style.transform = `translate(${x}px, ${y}px)`;
+      tocarBip(300, 0.08, 'sawtooth');
+    }
+
+    btnFugitivo.addEventListener('mouseover', moverBotao);
+    btnFugitivo.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moverBotao();
+    });
+    btnFugitivo.addEventListener('click', moverBotao);
+
+    // Ativa o áudio no primeiro toque/clique em qualquer lugar da página
+    document.body.addEventListener('touchstart', iniciarAudio, { once: true });
+    document.body.addEventListener('click', iniciarAudio, { once: true });
+
+    // Começa assim que a página carrega
+    window.onload = iniciarInvasao;
+  </script>
+
+</body>
+</html>
